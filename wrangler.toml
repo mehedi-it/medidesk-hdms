@@ -1,0 +1,15 @@
+name = "medidesk-hdms"
+main = "server/worker.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hdms-db"
+database_id = "db278429-bb06-4038-afaf-cc45f3ce0e89"
+migrations_dir = "db/migrations"

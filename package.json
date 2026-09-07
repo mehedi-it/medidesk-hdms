@@ -1,0 +1,44 @@
+{
+  "name": "medidesk-hdms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MediDesk HDMS — Designed & Developed by Mehedi IT Solution (mehediit.com)",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "tsx server/node.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "tsx server/node.ts",
+    "db:migrate": "node scripts/db-cli.mjs migrate",
+    "db:migrate:local": "npx wrangler d1 migrations apply hdms-db --local",
+    "db:migrate:prod": "npx wrangler d1 migrations apply hdms-db --remote",
+    "db:seed": "node scripts/db-cli.mjs seed",
+    "db:reset": "node scripts/db-cli.mjs reset",
+    "deploy": "npm run build && npx wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.0",
+    "hono": "^4.13.23",
+    "lucide-react": "^0.475.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.19.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "wrangler": "^4.169.0"
+  }
+}
