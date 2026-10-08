@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: 'Inter', 'Noto Serif Bengali', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+}
+
+@media print {
+  @page {
+    margin: 6mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #hdms-print-area,
+  #hdms-print-area * {
+    visibility: visible;
+  }
+  #hdms-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+  .print-80mm {
+    width: 76mm !important;
+    max-width: 76mm !important;
+    margin: 0 auto !important;
+    font-size: 11px !important;
+  }
+  .print-a5 {
+    width: 148mm !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .print-a4 {
+    width: 100% !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
