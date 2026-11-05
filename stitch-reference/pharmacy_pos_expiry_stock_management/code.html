@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#dae2fd",
+          "primary": "#006194",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f7f9fb",
+          "surface-container": "#eceef0",
+          "on-primary-fixed": "#001d31",
+          "on-surface": "#191c1e",
+          "primary-container": "#007bb9",
+          "secondary-container": "#dae2fd",
+          "outline": "#707881",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-low": "#f2f4f6",
+          "on-background": "#191c1e",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed": "#cce5ff",
+          "on-secondary-fixed": "#131b2e",
+          "secondary": "#565e74",
+          "on-secondary": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-error": "#ffffff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-container": "#f5fff6",
+          "error-container": "#ffdad6",
+          "tertiary-container": "#00855b",
+          "on-primary": "#ffffff",
+          "outline-variant": "#bfc7d2",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eff1f3",
+          "on-tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-high": "#e6e8ea",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#006947",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "on-secondary-container": "#5c647a",
+          "tertiary-fixed": "#6ffbbe",
+          "surface": "#f7f9fb",
+          "on-surface-variant": "#3f4850",
+          "surface-tint": "#006398",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed-dim": "#bec6e0",
+          "inverse-primary": "#93ccff",
+          "on-primary-container": "#fdfcff",
+          "on-tertiary-fixed": "#002113",
+          "on-error-container": "#93000a",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-md": "1.0rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg"><div class="px-gutter mb-space-lg flex items-center gap-space-sm"><img alt="Mehedi IT Healthcare Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgkVbsUaXn3kC65BW4q5eBOgdVhtN0paAfUAzyp7fGR3QsSM4BvjXSS34FchwdNReTxLL_XwK7QHO81eaF5SaQiMp-_5CZoD6xRvYuZl_rMgJuc7H27gRjuzrHR7OnYV2ty4tV1EdCCpcb37y1Dsl7u5y53L5nJEt53G03Vx3aeQAeolmyosxNLGI4g2A7iyHXB-ysXXx9RqjNmDaCZMjgNMhKmYmU7EhRfgXWL54"/><span class="text-headline-md font-headline-md text-primary">Mehedi IT</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="patient-management" href="#"><span class="material-symbols-outlined mr-space-md">group</span>Patients</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="diagnostic-orders" href="#"><span class="material-symbols-outlined mr-space-md">biotech</span>Diagnostics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="appointments" href="#"><span class="material-symbols-outlined mr-space-md">calendar_month</span>Appointments</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><span class="material-symbols-outlined mr-space-md">payments</span>Billing</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-gutter"><div class="flex items-center gap-space-md"><span class="text-headline-md font-headline-md text-on-surface">Hospital Management</span></div><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">notifications</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- POS Main Content Layout -->
+<div class="grid grid-cols-12 gap-space-lg w-full">
+<!-- Left Side: Medicine Catalog & Inventory (65% -> 8 cols) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-space-md">
+<!-- Search & Filters Bar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low pl-10 pr-space-md py-3 rounded-xl text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary text-body-md transition-all" placeholder="Search by Brand, Generic Name, Batch No., or Barcode..." type="text"/>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-xl">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest text-primary font-headline-md text-label-md shadow-sm">Brand</button>
+<button class="px-space-md py-2 rounded-lg text-secondary hover:text-on-surface font-headline-md text-label-md transition-all">Generic</button>
+</div>
+</div>
+<!-- Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1">
+<button class="px-space-md py-1.5 rounded-full bg-primary text-on-primary text-label-md font-medium whitespace-nowrap shadow-sm">All Items</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-medium whitespace-nowrap hover:bg-surface-container-high transition-all">Tablets &amp; Capsules</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-medium whitespace-nowrap hover:bg-surface-container-high transition-all">Syrups &amp; Liquids</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-medium whitespace-nowrap hover:bg-surface-container-high transition-all">Injections</button>
+<button class="px-space-md py-1.5 rounded-full bg-error-container text-on-error-container text-label-md font-medium whitespace-nowrap flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span> Expiring Soon (&lt; 60 Days)
+          </button>
+</div>
+</div>
+<!-- Medicine Grid (Catalog) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div>
+<h3 class="text-headline-md text-on-surface group-hover:text-primary transition-colors">Napa Extend 665mg</h3>
+<p class="text-body-sm text-outline">Paracetamol (SR)</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Expiring 18d
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs my-space-sm bg-surface-container-low p-space-sm rounded-lg">
+<div>
+<span class="text-label-sm text-outline block">Batch FEFO</span>
+<span class="text-body-md font-headline-md text-on-surface">#BAT-8821</span>
+</div>
+<div>
+<span class="text-label-sm text-outline block">Stock</span>
+<span class="text-body-md font-headline-md text-on-surface">420 Tablets</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm">
+<div>
+<span class="text-label-sm text-outline">Unit Price</span>
+<p class="text-headline-md text-primary">$0.15 <span class="text-body-sm text-outline font-normal">/ tab</span></p>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all flex items-center gap-space-xs text-label-md font-medium shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Cart
+            </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">medication_liquid</span>
+</div>
+<div>
+<h3 class="text-headline-md text-on-surface group-hover:text-primary transition-colors">Seclo 20mg Capsule</h3>
+<p class="text-body-sm text-outline">Omeprazole</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-semibold">
+                Batch Safe
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs my-space-sm bg-surface-container-low p-space-sm rounded-lg">
+<div>
+<span class="text-label-sm text-outline block">Batch FEFO</span>
+<span class="text-body-md font-headline-md text-on-surface">#BAT-9104</span>
+</div>
+<div>
+<span class="text-label-sm text-outline block">Stock</span>
+<span class="text-body-md font-headline-md text-on-surface">185 Capsules</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm">
+<div>
+<span class="text-label-sm text-outline">Unit Price</span>
+<p class="text-headline-md text-primary">$0.45 <span class="text-body-sm text-outline font-normal">/ cap</span></p>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all flex items-center gap-space-xs text-label-md font-medium shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Cart
+            </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed-dim/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div>
+<h3 class="text-headline-md text-on-surface group-hover:text-primary transition-colors">Ace Syrup 100ml</h3>
+<p class="text-body-sm text-outline">Paracetamol Pediatric Drops</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Expiring 45d
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs my-space-sm bg-surface-container-low p-space-sm rounded-lg">
+<div>
+<span class="text-label-sm text-outline block">Batch FEFO</span>
+<span class="text-body-md font-headline-md text-on-surface">#BAT-7210</span>
+</div>
+<div>
+<span class="text-label-sm text-outline block">Stock</span>
+<span class="text-body-md font-headline-md text-on-surface">64 Bottles</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm">
+<div>
+<span class="text-label-sm text-outline">Unit Price</span>
+<p class="text-headline-md text-primary">$2.20 <span class="text-body-sm text-outline font-normal">/ bottle</span></p>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all flex items-center gap-space-xs text-label-md font-medium shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Cart
+            </button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">syringe</span>
+</div>
+<div>
+<h3 class="text-headline-md text-on-surface group-hover:text-primary transition-colors">Monas 10mg Tablet</h3>
+<p class="text-body-sm text-outline">Montelukast Sodium</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-semibold">
+                Batch Safe
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs my-space-sm bg-surface-container-low p-space-sm rounded-lg">
+<div>
+<span class="text-label-sm text-outline block">Batch FEFO</span>
+<span class="text-body-md font-headline-md text-on-surface">#BAT-5542</span>
+</div>
+<div>
+<span class="text-label-sm text-outline block">Stock</span>
+<span class="text-body-md font-headline-md text-on-surface">320 Tablets</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm">
+<div>
+<span class="text-label-sm text-outline">Unit Price</span>
+<p class="text-headline-md text-primary">$0.35 <span class="text-body-sm text-outline font-normal">/ tab</span></p>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all flex items-center gap-space-xs text-label-md font-medium shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Cart
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Fast POS Checkout Cart Panel (35% -> 4 cols) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col h-full justify-between">
+<!-- Cart Header & Customer Lookup -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-lg text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">shopping_cart</span> Current Sale
+            </h2>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-semibold">RX-9924</span>
+</div>
+<!-- Customer Mobile Lookup -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">person_search</span>
+<input class="w-full bg-surface-container-low pl-10 pr-space-md py-2.5 rounded-xl text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary text-body-md transition-all" placeholder="Customer Mobile (e.g. +880 17...)" type="text" value="+880 1819-223344"/>
+</div>
+<div class="flex items-center justify-between text-body-sm bg-surface-container-low px-space-md py-2 rounded-lg">
+<span class="text-on-surface font-headline-md">Patient: Dr. Tanvir Ahmed</span>
+<span class="text-tertiary font-semibold">Gold Member (10% Off)</span>
+</div>
+<!-- Cart Items List -->
+<div class="flex flex-col gap-space-sm max-h-[340px] overflow-y-auto pr-1">
+<!-- Cart Item 1 -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="text-headline-md text-on-surface">Napa Extend 665mg</h4>
+<p class="text-label-sm text-error font-medium">Batch #BAT-8821 (Expiring 18d)</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-space-xs">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm hover:bg-surface-container-high">-</button>
+<span class="text-body-md font-headline-md px-2">2 Strips</span>
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm hover:bg-surface-container-high">+</button>
+</div>
+<span class="text-headline-md text-on-surface">$3.00</span>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="text-headline-md text-on-surface">Seclo 20mg Capsule</h4>
+<p class="text-label-sm text-outline">Batch #BAT-9104</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-space-xs">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm hover:bg-surface-container-high">-</button>
+<span class="text-body-md font-headline-md px-2">1 Box</span>
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm hover:bg-surface-container-high">+</button>
+</div>
+<span class="text-headline-md text-on-surface">$4.50</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Summary & Checkout -->
+<div class="flex flex-col gap-space-md pt-space-md border-t border-surface-container-high mt-space-md">
+<div class="flex flex-col gap-space-xs text-body-md">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal</span>
+<span class="font-headline-md text-on-surface">$7.50</span>
+</div>
+<div class="flex justify-between text-tertiary">
+<span>Discount (Gold Member 10%)</span>
+<span class="font-headline-md">-$0.75</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>VAT (5%)</span>
+<span class="font-headline-md text-on-surface">$0.34</span>
+</div>
+<div class="flex justify-between text-headline-lg text-on-surface pt-2 border-t border-surface-container-high">
+<span>Total Payable</span>
+<span class="text-primary">$7.09</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="py-3 rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-all font-headline-md text-body-md flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">print</span> Hold / Print
+            </button>
+<button class="py-3 rounded-xl bg-primary text-on-primary hover:bg-primary-container transition-all font-headline-md text-body-md shadow-md flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">verified</span> Complete Sale
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Branding -->
+<footer class="mt-space-xl py-space-md text-center text-body-sm text-outline border-t border-surface-container-high">
+    Hospital &amp; Diagnostic Management Software — Designed &amp; Developed by Mehedi IT Solution
+  </footer>
+</div></main></div></body></html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#dae2fd",
+          "primary": "#006194",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f7f9fb",
+          "surface-container": "#eceef0",
+          "on-primary-fixed": "#001d31",
+          "on-surface": "#191c1e",
+          "primary-container": "#007bb9",
+          "secondary-container": "#dae2fd",
+          "outline": "#707881",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-low": "#f2f4f6",
+          "on-background": "#191c1e",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed": "#cce5ff",
+          "on-secondary-fixed": "#131b2e",
+          "secondary": "#565e74",
+          "on-secondary": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-error": "#ffffff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-container": "#f5fff6",
+          "error-container": "#ffdad6",
+          "tertiary-container": "#00855b",
+          "on-primary": "#ffffff",
+          "outline-variant": "#bfc7d2",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eff1f3",
+          "on-tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-high": "#e6e8ea",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#006947",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "on-secondary-container": "#5c647a",
+          "tertiary-fixed": "#6ffbbe",
+          "surface": "#f7f9fb",
+          "on-surface-variant": "#3f4850",
+          "surface-tint": "#006398",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed-dim": "#bec6e0",
+          "inverse-primary": "#93ccff",
+          "on-primary-container": "#fdfcff",
+          "on-tertiary-fixed": "#002113",
+          "on-error-container": "#93000a",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-md": "1.0rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg"><div class="px-gutter mb-space-lg flex items-center gap-space-sm"><img alt="Mehedi IT Healthcare Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgkVbsUaXn3kC65BW4q5eBOgdVhtN0paAfUAzyp7fGR3QsSM4BvjXSS34FchwdNReTxLL_XwK7QHO81eaF5SaQiMp-_5CZoD6xRvYuZl_rMgJuc7H27gRjuzrHR7OnYV2ty4tV1EdCCpcb37y1Dsl7u5y53L5nJEt53G03Vx3aeQAeolmyosxNLGI4g2A7iyHXB-ysXXx9RqjNmDaCZMjgNMhKmYmU7EhRfgXWL54"/><span class="text-headline-md font-headline-md text-primary">Mehedi IT</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="patient-management" href="#"><span class="material-symbols-outlined mr-space-md">group</span>Patients</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="diagnostic-orders" href="#"><span class="material-symbols-outlined mr-space-md">biotech</span>Diagnostics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="appointments" href="#"><span class="material-symbols-outlined mr-space-md">calendar_month</span>Appointments</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><span class="material-symbols-outlined mr-space-md">payments</span>Billing</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-gutter"><div class="flex items-center gap-space-md"><span class="text-headline-md font-headline-md text-on-surface">Hospital Management</span></div><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">notifications</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Filter Bar -->
+<div class="flex items-center justify-between mb-space-lg overflow-x-auto py-2">
+<div class="flex items-center gap-space-sm min-w-max">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-primary text-on-primary font-headline-md text-body-md shadow-sm transition-all hover:opacity-90">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+        All Specialists
+      </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all font-headline-md text-body-md shadow-sm">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+        Cardiology
+      </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all font-headline-md text-body-md shadow-sm">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+        Neurology
+      </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all font-headline-md text-body-md shadow-sm">
+<span class="material-symbols-outlined text-[20px]">accessible</span>
+        Orthopedics
+      </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all font-headline-md text-body-md shadow-sm">
+<span class="material-symbols-outlined text-[20px]">child_care</span>
+        Pediatrics
+      </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all font-headline-md text-body-md shadow-sm">
+<span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+        Dermatology
+      </button>
+</div>
+<div class="flex items-center gap-space-sm min-w-max">
+<div class="relative">
+<input class="bg-surface-container-lowest text-on-surface px-space-md py-space-sm pl-10 rounded-xl text-body-md outline-none focus:ring-2 focus:ring-primary shadow-sm w-64" placeholder="Search doctor or room..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[20px]">search</span>
+</div>
+</div>
+</div>
+<!-- Main Content Grid (60% / 40%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Section: Visiting Doctor Cards (60% -> col-span-7) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Visiting Doctors Schedule</h2>
+<span class="text-body-sm text-outline">Showing 4 active schedules</span>
+</div>
+<!-- Doctor Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm" data-alt="Professional studio portrait of a confident male cardiologist in a crisp white coat with stethoscope, soft clinic background, professional medical lighting, high-end healthcare photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChlA1_l60UcABgEK_kfjmDiAJExxiDG_rpGlisJ-OK9KmNLeSKnyfgdymw4zDJ3GDE9OLszhMZJ7aTMYRiZlQJPlEhqGttmMM2uRRlvlEoOoc3Hjen27-_woNxLP_jkd-zD-8g0j-MOy4-GFH2SBUJD4gGora45p5jz9rsZ4-owMBYgH3mfHQ4XDDtwc0p6rGtqNWwDfwUG4kh9v89rzhCwkgGpV-jKxdso3sla9U"/>
+<div>
+<div class="flex items-center gap-space-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface">Dr. Ariful Islam, MBBS, FCPS</h3>
+<span class="bg-primary-fixed text-on-primary-fixed text-label-sm px-2 py-0.5 rounded-full font-label-md">Cardiology</span>
+</div>
+<p class="text-body-sm text-outline">Senior Consultant &amp; Interventional Cardiologist</p>
+<div class="flex items-center gap-space-md mt-1 text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px] text-primary">meeting_room</span> Room 402</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px] text-primary">schedule</span> Sat, Mon, Wed (5PM - 9PM)</span>
+</div>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-headline-md text-body-md px-space-md py-space-sm rounded-xl shadow-sm transition-all flex items-center gap-space-xs" onclick="alert('Serial booking initiated for Dr. Ariful Islam')">
+<span class="material-symbols-outlined text-[20px]">book_online</span>
+            Book Serial
+          </button>
+</div>
+<!-- Fee Tiers -->
+<div class="grid grid-cols-3 gap-space-sm pt-space-sm border-t border-surface-container">
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">New Patient</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$80.00</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">Old Patient</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$50.00</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">Report Review</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$30.00</p>
+</div>
+</div>
+</div>
+<!-- Doctor Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm" data-alt="Professional portrait of an experienced female neurologist smiling gently, wearing white medical coat, clean bright clinical office environment, high resolution medical photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkvrNrG25cWfK4b5oe8xF7pNyifYKl_rzOuJLuiTZpp2LdD0j8-eqSSp27usKGLxzyGSBJ6CDhrsE4e0NAULFkSgRmNjp3g-FUkbHlWMs6urjfm3aipRzwAwBW_adLQIuXR70xDYuvNzp85d1Tt9ppT77pHt06UVhQmdqu5xVF6w9fn2yiuDdeUDtfDVcRX46bByewDZ-stRQLpTny6xuBBgICpyVAW-2mdLl6wtU"/>
+<div>
+<div class="flex items-center gap-space-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface">Dr. Farhana Yasmin, MD</h3>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-label-sm px-2 py-0.5 rounded-full font-label-md">Neurology</span>
+</div>
+<p class="text-body-sm text-outline">Consultant Neurologist &amp; Stroke Specialist</p>
+<div class="flex items-center gap-space-md mt-1 text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px] text-primary">meeting_room</span> Room 305</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px] text-primary">schedule</span> Sun, Tue, Thu (4PM - 8PM)</span>
+</div>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-headline-md text-body-md px-space-md py-space-sm rounded-xl shadow-sm transition-all flex items-center gap-space-xs" onclick="alert('Serial booking initiated for Dr. Farhana Yasmin')">
+<span class="material-symbols-outlined text-[20px]">book_online</span>
+            Book Serial
+          </button>
+</div>
+<!-- Fee Tiers -->
+<div class="grid grid-cols-3 gap-space-sm pt-space-sm border-t border-surface-container">
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">New Patient</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$90.00</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">Old Patient</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$60.00</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">Report Review</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$35.00</p>
+</div>
+</div>
+</div>
+<!-- Doctor Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm" data-alt="Friendly male orthopedic surgeon in scrubs and white coat, standing in modern hospital hallway, warm professional lighting, high-end commercial healthcare photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYVTmDcGEu3uqApp20Qnhm4NDVpPEWa9T32PzN2eDwOTYy1d7BGrJenfsuOY1B7A-n-w2Fb6E6QeNyyIVJcM58LShSdNnQ1vmhv3wy0Qr8F-28P34_VEOSdvWey5dWS9RgVMPrPnzTAzPXY6HmAOe8nEk82YYot_I6UaP4QY1T_clobutkBw_Z50V3_b2E62DQFzdQtRZWm7W8H_hXccwmazSnG313Y-L-i_Dad_M"/>
+<div>
+<div class="flex items-center gap-space-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface">Dr. Tanvir Ahmed, MS (Ortho)</h3>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-label-sm px-2 py-0.5 rounded-full font-label-md">Orthopedics</span>
+</div>
+<p class="text-body-sm text-outline">Joint Replacement &amp; Arthroscopic Surgeon</p>
+<div class="flex items-center gap-space-md mt-1 text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px] text-primary">meeting_room</span> Room 102</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px] text-primary">schedule</span> Everyday (10AM - 2PM)</span>
+</div>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-headline-md text-body-md px-space-md py-space-sm rounded-xl shadow-sm transition-all flex items-center gap-space-xs" onclick="alert('Serial booking initiated for Dr. Tanvir Ahmed')">
+<span class="material-symbols-outlined text-[20px]">book_online</span>
+            Book Serial
+          </button>
+</div>
+<!-- Fee Tiers -->
+<div class="grid grid-cols-3 gap-space-sm pt-space-sm border-t border-surface-container">
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">New Patient</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$75.00</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">Old Patient</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$45.00</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg text-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">Report Review</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-0.5">$25.00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Section: Today's Serial Token Queue & Settlement (40% -> col-span-5) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Token Queue</h2>
+<span class="bg-primary-container text-on-primary-container text-label-sm px-3 py-1 rounded-full font-label-md">Live Stream</span>
+</div>
+<!-- Serial Queue Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<span class="text-headline-md font-headline-md text-on-surface">Dr. Ariful Islam</span>
+<span class="text-body-sm text-outline">Room 402 • 10 Tokens</span>
+</div>
+<div class="flex flex-col gap-space-xs max-h-[360px] overflow-y-auto pr-1">
+<!-- Token #01 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-md">
+<span class="font-headline-md text-primary bg-primary-fixed px-2 py-1 rounded">#01</span>
+<div>
+<p class="text-body-md font-headline-md text-on-surface">Marcus Vance</p>
+<p class="text-body-sm text-outline">New Patient • $80</p>
+</div>
+</div>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-label-sm px-2.5 py-1 rounded-full font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Completed
+            </span>
+</div>
+<!-- Token #02 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-md">
+<span class="font-headline-md text-primary bg-primary-fixed px-2 py-1 rounded">#02</span>
+<div>
+<p class="text-body-md font-headline-md text-on-surface">Sarah Jenkins</p>
+<p class="text-body-sm text-outline">Old Patient • $50</p>
+</div>
+</div>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-label-sm px-2.5 py-1 rounded-full font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Completed
+            </span>
+</div>
+<!-- Token #03 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-primary-fixed/30 border border-primary/20">
+<div class="flex items-center gap-space-md">
+<span class="font-headline-md text-primary bg-primary text-on-primary px-2 py-1 rounded">#03</span>
+<div>
+<p class="text-body-md font-headline-md text-on-surface">David Miller</p>
+<p class="text-body-sm text-outline">Report Review • $30</p>
+</div>
+</div>
+<span class="bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-full font-label-md flex items-center gap-1 animate-pulse">
+<span class="material-symbols-outlined text-[14px]">clinical_notes</span> In Chamber
+            </span>
+</div>
+<!-- Token #04 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-md">
+<span class="font-headline-md text-secondary bg-secondary-fixed px-2 py-1 rounded">#04</span>
+<div>
+<p class="text-body-md font-headline-md text-on-surface">Elena Rostova</p>
+<p class="text-body-sm text-outline">New Patient • $80</p>
+</div>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm px-2.5 py-1 rounded-full font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span> Waiting
+            </span>
+</div>
+<!-- Token #05 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-md">
+<span class="font-headline-md text-secondary bg-secondary-fixed px-2 py-1 rounded">#05</span>
+<div>
+<p class="text-body-md font-headline-md text-on-surface">Robert Fox</p>
+<p class="text-body-sm text-outline">Old Patient • $50</p>
+</div>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm px-2.5 py-1 rounded-full font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span> Waiting
+            </span>
+</div>
+<!-- Tokens #06 to #10 collapsed or listed simply -->
+<div class="text-center py-2 text-body-sm text-outline bg-surface-container-low rounded-lg">
+            + 5 more tokens in queue (#06 - #10)
+          </div>
+</div>
+</div>
+<!-- Doctor Daily Cash Settlement Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md font-headline-md text-on-surface">Daily Cash Settlement</h3>
+<span class="text-label-sm bg-surface-container-high px-2.5 py-1 rounded text-on-surface font-label-md">Today</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="text-label-sm text-outline">Total Patients</span>
+<p class="text-headline-lg font-headline-lg text-on-surface mt-1">10</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="text-label-sm text-outline">Doctor Share (75%)</span>
+<p class="text-headline-lg font-headline-lg text-primary mt-1">$487.50</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="text-label-sm text-outline">Center Cut (25%)</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-1">$162.50</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="text-label-sm text-outline">Net Payout</span>
+<p class="text-headline-lg font-headline-lg text-tertiary mt-1">$487.50</p>
+</div>
+</div>
+<button class="w-full bg-tertiary-container hover:bg-tertiary text-on-tertiary font-headline-md text-body-md py-space-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-space-xs mt-space-xs" onclick="alert('Printing Payout Slip for Dr. Ariful Islam...')">
+<span class="material-symbols-outlined text-[20px]">print</span>
+          Print Payout Slip
+        </button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#dae2fd",
+          "primary": "#006194",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f7f9fb",
+          "surface-container": "#eceef0",
+          "on-primary-fixed": "#001d31",
+          "on-surface": "#191c1e",
+          "primary-container": "#007bb9",
+          "secondary-container": "#dae2fd",
+          "outline": "#707881",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-low": "#f2f4f6",
+          "on-background": "#191c1e",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed": "#cce5ff",
+          "on-secondary-fixed": "#131b2e",
+          "secondary": "#565e74",
+          "on-secondary": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-error": "#ffffff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-container": "#f5fff6",
+          "error-container": "#ffdad6",
+          "tertiary-container": "#00855b",
+          "on-primary": "#ffffff",
+          "outline-variant": "#bfc7d2",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eff1f3",
+          "on-tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-high": "#e6e8ea",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#006947",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "on-secondary-container": "#5c647a",
+          "tertiary-fixed": "#6ffbbe",
+          "surface": "#f7f9fb",
+          "on-surface-variant": "#3f4850",
+          "surface-tint": "#006398",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed-dim": "#bec6e0",
+          "inverse-primary": "#93ccff",
+          "on-primary-container": "#fdfcff",
+          "on-tertiary-fixed": "#002113",
+          "on-error-container": "#93000a",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-md": "1.0rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg"><div class="px-gutter mb-space-lg flex items-center gap-space-sm"><img alt="Mehedi IT Healthcare Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgkVbsUaXn3kC65BW4q5eBOgdVhtN0paAfUAzyp7fGR3QsSM4BvjXSS34FchwdNReTxLL_XwK7QHO81eaF5SaQiMp-_5CZoD6xRvYuZl_rMgJuc7H27gRjuzrHR7OnYV2ty4tV1EdCCpcb37y1Dsl7u5y53L5nJEt53G03Vx3aeQAeolmyosxNLGI4g2A7iyHXB-ysXXx9RqjNmDaCZMjgNMhKmYmU7EhRfgXWL54"/><span class="text-headline-md font-headline-md text-primary">Mehedi IT</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="patient-management" href="#"><span class="material-symbols-outlined mr-space-md">group</span>Patients</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="diagnostic-orders" href="#"><span class="material-symbols-outlined mr-space-md">biotech</span>Diagnostics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="appointments" href="#"><span class="material-symbols-outlined mr-space-md">calendar_month</span>Appointments</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><span class="material-symbols-outlined mr-space-md">payments</span>Billing</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-gutter"><div class="flex items-center gap-space-md"><span class="text-headline-md font-headline-md text-on-surface">Hospital Management</span></div><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">notifications</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-gutter py-space-lg"><div class="flex flex-col w-full min-h-[calc(100vh-8rem)] items-center justify-center relative overflow-hidden">
+<!-- Soft background gradient and ambient light effect -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-fixed/30 via-transparent to-tertiary-fixed-dim/20 pointer-events-none"></div>
+<div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-tertiary/10 blur-3xl pointer-events-none"></div>
+<!-- Centered Minimalist Login & Shift Card -->
+<div class="relative z-10 w-full max-w-xl bg-surface-container-lowest shadow-2xl rounded-xl p-space-xl flex flex-col gap-space-lg">
+<!-- Branding Header -->
+<div class="flex flex-col items-center text-center gap-space-xs">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center mb-space-xs">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Hospital &amp; Diagnostic Management Software</h1>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">Powered by Mehedi IT Solution</p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-space-md mt-space-sm" onsubmit="event.preventDefault();">
+<!-- Username Field -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Username / Staff ID</label>
+<div class="flex items-center bg-surface-container rounded-lg px-space-md py-space-sm gap-space-md transition-all focus-within:ring-2 focus-within:ring-primary">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">person</span>
+<input class="bg-transparent w-full outline-none font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="Enter your staff ID or username" required="" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Password</label>
+<div class="flex items-center bg-surface-container rounded-lg px-space-md py-space-sm gap-space-md transition-all focus-within:ring-2 focus-within:ring-primary">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">lock</span>
+<input class="bg-transparent w-full outline-none font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="Enter secure password" required="" type="password"/>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] cursor-pointer hover:text-on-surface">visibility</span>
+</div>
+</div>
+<!-- Counter / Role Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Counter &amp; Role</label>
+<div class="flex items-center bg-surface-container rounded-lg px-space-md py-space-sm gap-space-md transition-all focus-within:ring-2 focus-within:ring-primary">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">badge</span>
+<select class="bg-transparent w-full outline-none font-body-md text-body-md text-on-surface cursor-pointer">
+<option disabled="" selected="" value="">Select counter / department role</option>
+<option value="reception">Reception Counter 01</option>
+<option value="lab">Diagnostic Laboratory</option>
+<option value="pharmacy">Hospital Pharmacy</option>
+<option value="admin">System Administration</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Shift Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Shift Assignment</label>
+<div class="grid grid-cols-2 gap-space-sm">
+<label class="flex items-center justify-center gap-space-sm bg-surface-container rounded-lg py-space-md px-space-md cursor-pointer hover:bg-surface-container-high transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container">
+<input checked="" class="hidden" name="shift" type="radio" value="morning"/>
+<span class="material-symbols-outlined text-[18px]">wb_sunny</span>
+<span class="font-body-md font-semibold text-body-md">Morning Shift</span>
+</label>
+<label class="flex items-center justify-center gap-space-sm bg-surface-container rounded-lg py-space-md px-space-md cursor-pointer hover:bg-surface-container-high transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container">
+<input class="hidden" name="shift" type="radio" value="evening"/>
+<span class="material-symbols-outlined text-[18px]">nightlight</span>
+<span class="font-body-md font-semibold text-body-md">Evening Shift</span>
+</label>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-space-md">
+<button class="w-full bg-primary text-on-primary font-body-md font-semibold py-space-md rounded-lg flex items-center justify-center gap-space-sm hover:bg-primary-container transition-all shadow-md" type="submit">
+<span class="material-symbols-outlined text-[20px]">login</span>
+          Start Shift &amp; Login
+        </button>
+</div>
+</form>
+<!-- Footer info inside card -->
+<div class="flex items-center justify-between pt-space-md border-t border-surface-container-high text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary-container inline-block"></span>
+<span>Secure Gateway Online</span>
+</div>
+<span>v4.2.0-healthcare</span>
+</div>
+</div>
+</div></main></div></body></html>

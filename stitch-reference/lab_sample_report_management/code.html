@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#dae2fd",
+          "primary": "#006194",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f7f9fb",
+          "surface-container": "#eceef0",
+          "on-primary-fixed": "#001d31",
+          "on-surface": "#191c1e",
+          "primary-container": "#007bb9",
+          "secondary-container": "#dae2fd",
+          "outline": "#707881",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-low": "#f2f4f6",
+          "on-background": "#191c1e",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed": "#cce5ff",
+          "on-secondary-fixed": "#131b2e",
+          "secondary": "#565e74",
+          "on-secondary": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-error": "#ffffff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-container": "#f5fff6",
+          "error-container": "#ffdad6",
+          "tertiary-container": "#00855b",
+          "on-primary": "#ffffff",
+          "outline-variant": "#bfc7d2",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eff1f3",
+          "on-tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-high": "#e6e8ea",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#006947",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "on-secondary-container": "#5c647a",
+          "tertiary-fixed": "#6ffbbe",
+          "surface": "#f7f9fb",
+          "on-surface-variant": "#3f4850",
+          "surface-tint": "#006398",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed-dim": "#bec6e0",
+          "inverse-primary": "#93ccff",
+          "on-primary-container": "#fdfcff",
+          "on-tertiary-fixed": "#002113",
+          "on-error-container": "#93000a",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-md": "1.0rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg"><div class="px-gutter mb-space-lg flex items-center gap-space-sm"><img alt="Mehedi IT Healthcare Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgkVbsUaXn3kC65BW4q5eBOgdVhtN0paAfUAzyp7fGR3QsSM4BvjXSS34FchwdNReTxLL_XwK7QHO81eaF5SaQiMp-_5CZoD6xRvYuZl_rMgJuc7H27gRjuzrHR7OnYV2ty4tV1EdCCpcb37y1Dsl7u5y53L5nJEt53G03Vx3aeQAeolmyosxNLGI4g2A7iyHXB-ysXXx9RqjNmDaCZMjgNMhKmYmU7EhRfgXWL54"/><span class="text-headline-md font-headline-md text-primary">Mehedi IT</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="patient-management" href="#"><span class="material-symbols-outlined mr-space-md">group</span>Patients</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="diagnostic-orders" href="#"><span class="material-symbols-outlined mr-space-md">biotech</span>Diagnostics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="appointments" href="#"><span class="material-symbols-outlined mr-space-md">calendar_month</span>Appointments</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><span class="material-symbols-outlined mr-space-md">payments</span>Billing</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-gutter"><div class="flex items-center gap-space-md"><span class="text-headline-md font-headline-md text-on-surface">Hospital Management</span></div><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">notifications</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Segmented Tabs -->
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center bg-surface-container-low p-1 rounded-xl">
+<button class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-body-sm font-label-md bg-surface-container-lowest text-primary shadow-sm transition-all" id="tab-collection" onclick="switchTab('collection')">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">barcode_scanner</span>
+        Sample Collection
+      </button>
+<button class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-body-sm font-label-md text-on-surface-variant hover:text-on-surface transition-all" id="tab-pathology" onclick="switchTab('pathology')">
+<span class="material-symbols-outlined text-[18px]">biotech</span>
+        Pathology Parameter Entry
+      </button>
+<button class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-body-sm font-label-md text-on-surface-variant hover:text-on-surface transition-all" id="tab-radiology" onclick="switchTab('radiology')">
+<span class="material-symbols-outlined text-[18px]">radiology</span>
+        USG / X-Ray Macro Editor
+      </button>
+</div>
+<!-- Quick Patient Info Chip -->
+<div class="flex items-center gap-space-md bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-headline-md text-label-md">JD</div>
+<div>
+<div class="text-body-sm font-headline-md text-on-surface">John Doe (#PT-9042)</div>
+<div class="text-label-sm text-on-surface-variant">32 yrs • Male • CBC &amp; Lipid Profile</div>
+</div>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-space-sm text-body-sm">
+<span class="text-on-surface-variant">Due Amount:</span>
+<span class="font-headline-md text-error" id="due-amount-display">$45.00</span>
+</div>
+</div>
+</div>
+<!-- Main View Container -->
+<div class="grid grid-cols-12 gap-space-gutter">
+<!-- Left Column: Parameter Entry Table & Editor -->
+<div class="col-span-8 flex flex-col gap-space-gutter">
+<!-- Pathology Parameter Entry View -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm" id="view-pathology">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h2 class="text-headline-md text-on-surface">Complete Blood Count (CBC) &amp; Lipid Panel</h2>
+<p class="text-body-sm text-on-surface-variant">Auto-calculated formula rules active based on age (32Y) and sex (Male).</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-label-sm font-label-md">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Auto-Calc On
+            </span>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-label-sm text-on-surface-variant bg-surface-container-low">
+<th class="p-space-sm rounded-l-lg">Parameter Name</th>
+<th class="p-space-sm">Result Input</th>
+<th class="p-space-sm">Unit</th>
+<th class="p-space-sm">Reference Range (Age/Sex)</th>
+<th class="p-space-sm rounded-r-lg">Formula Badge / Status</th>
+</tr>
+</thead>
+<tbody class="text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-headline-md">Hemoglobin (Hb)</td>
+<td class="p-space-sm">
+<input class="w-24 px-space-sm py-space-xs rounded bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" oninput="calculateResults()" type="text" value="14.2"/>
+</td>
+<td class="p-space-sm text-on-surface-variant">g/dL</td>
+<td class="p-space-sm text-body-sm text-on-surface-variant">13.5 - 17.5</td>
+<td class="p-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-surface-container-high text-on-surface text-label-sm">Normal</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-headline-md">Total WBC Count</td>
+<td class="p-space-sm">
+<input class="w-24 px-space-sm py-space-xs rounded bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="7,800"/>
+</td>
+<td class="p-space-sm text-on-surface-variant">/µL</td>
+<td class="p-space-sm text-body-sm text-on-surface-variant">4,000 - 11,000</td>
+<td class="p-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-surface-container-high text-on-surface text-label-sm">Normal</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-headline-md">Platelet Count</td>
+<td class="p-space-sm">
+<input class="w-24 px-space-sm py-space-xs rounded bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="250,000"/>
+</td>
+<td class="p-space-sm text-on-surface-variant">/µL</td>
+<td class="p-space-sm text-body-sm text-on-surface-variant">150,000 - 450,000</td>
+<td class="p-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-surface-container-high text-on-surface text-label-sm">Normal</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-headline-md">Total Cholesterol</td>
+<td class="p-space-sm">
+<input class="w-24 px-space-sm py-space-xs rounded bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="chol-val" oninput="calculateResults()" type="text" value="210"/>
+</td>
+<td class="p-space-sm text-on-surface-variant">mg/dL</td>
+<td class="p-space-sm text-body-sm text-on-surface-variant">&lt; 200</td>
+<td class="p-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-error-container text-on-error-container text-label-sm">Borderline High</span>
+</td>
+</tr>
+<!-- Row 5: Calculated Formula -->
+<tr class="hover:bg-surface-container-low/50 transition-colors bg-primary-fixed/20">
+<td class="p-space-sm font-headline-md text-primary">LDL Cholesterol (Calc)</td>
+<td class="p-space-sm">
+<input class="w-24 px-space-sm py-space-xs rounded bg-primary-fixed text-on-primary-fixed font-semibold focus:outline-none" id="ldl-val" readonly="" type="text" value="130"/>
+</td>
+<td class="p-space-sm text-on-surface-variant">mg/dL</td>
+<td class="p-space-sm text-body-sm text-on-surface-variant">&lt; 100</td>
+<td class="p-space-sm">
+<span class="inline-flex items-center gap-1 px-space-sm py-space-xs rounded bg-primary text-on-primary text-label-sm">
+<span class="material-symbols-outlined text-[12px]">functions</span> TC - HDL - (TG/5)
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Sample Collection View (Hidden by default) -->
+<div class="hidden flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm" id="view-collection">
+<h2 class="text-headline-md text-on-surface mb-space-sm">Barcode Sample Collection &amp; Phlebotomy</h2>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Scan patient barcode vials to assign and verify sample integrity.</p>
+<div class="grid grid-cols-2 gap-space-md">
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-center justify-between">
+<div>
+<div class="text-headline-md text-on-surface">Lavender Vial (CBC)</div>
+<div class="text-label-sm text-on-surface-variant">Barcode: #BC-992810-A</div>
+</div>
+<span class="px-space-sm py-space-xs rounded bg-tertiary-container text-on-tertiary-container text-label-sm font-label-md">Collected</span>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-center justify-between">
+<div>
+<div class="text-headline-md text-on-surface">Serum Separator (Lipid)</div>
+<div class="text-label-sm text-on-surface-variant">Barcode: #BC-992811-B</div>
+</div>
+<span class="px-space-sm py-space-xs rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-md">Pending Scan</span>
+</div>
+</div>
+</div>
+<!-- Radiology View (Hidden by default) -->
+<div class="hidden flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm" id="view-radiology">
+<h2 class="text-headline-md text-on-surface mb-space-sm">USG / X-Ray Macro Editor</h2>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Select quick macros for diagnostic imaging reporting.</p>
+<div class="flex gap-space-sm mb-space-md">
+<button class="px-space-md py-space-sm rounded-lg bg-primary text-on-primary text-body-sm">Chest X-Ray Normal</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface text-body-sm">USG Whole Abdomen</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface text-body-sm">HRCT Thorax</button>
+</div>
+<textarea class="w-full p-space-md rounded-xl bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary text-body-md" placeholder="Enter findings macro..." rows="5">FINDINGS: 
+- Both lung fields are clear. No focal consolidation, pneumothorax, or pleural effusion.
+- Cardiac silhouette is normal in size and contour.
+- Both CP angles are sharp and clear.</textarea>
+</div>
+</div>
+<!-- Right Column: Live Report Preview & Branding Controls -->
+<div class="col-span-4 flex flex-col gap-space-gutter">
+<!-- Live Report Preview Card -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider">Live Document Preview</span>
+<span class="px-space-sm py-space-xs rounded bg-primary-fixed text-on-primary-fixed text-label-sm" id="preview-mode-badge">Full Branded PDF</span>
+</div>
+<!-- Preview Sheet Mock -->
+<div class="bg-surface-bright p-space-md rounded-lg border border-outline-variant/20 flex flex-col gap-space-md transition-all" id="preview-sheet">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-space-sm" id="preview-header">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded bg-primary flex items-center justify-center text-on-primary font-bold text-label-sm">M</div>
+<span class="text-headline-md text-primary font-headline-md">Mehedi Healthcare</span>
+</div>
+<div class="text-label-sm text-on-surface-variant">ISO 9001:2015</div>
+</div>
+<div class="space-y-1">
+<div class="text-body-sm font-headline-md text-on-surface">John Doe • 32Y/M</div>
+<div class="text-label-sm text-on-surface-variant">Ref. By: Dr. Robert Smith</div>
+</div>
+<div class="space-y-1 text-body-sm">
+<div class="flex justify-between"><span>Hemoglobin:</span><span class="font-headline-md">14.2 g/dL</span></div>
+<div class="flex justify-between"><span>Total Cholesterol:</span><span class="font-headline-md">210 mg/dL</span></div>
+<div class="flex justify-between text-primary font-semibold"><span>LDL (Calc):</span><span id="preview-ldl">130 mg/dL</span></div>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/20 flex items-center justify-between text-label-sm text-on-surface-variant" id="preview-footer">
+<span>DigiSign: Dr. Alan Turing</span>
+<span>Page 1 of 1</span>
+</div>
+</div>
+</div>
+<!-- Controls & Actions -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm gap-space-md">
+<!-- Toggle Switch: Pre-Printed vs Full Branded -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary">print_disabled</span>
+<div>
+<div class="text-body-sm font-headline-md text-on-surface">Pre-Printed Pad Mode</div>
+<div class="text-label-sm text-on-surface-variant">Hide Header/Footer</div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="mode-toggle" onchange="toggleBrandingMode(this)" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Digital Signature Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-sm font-label-md text-on-surface-variant">Digital Signature Approval</label>
+<select class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary text-body-md">
+<option>Dr. Alan Turing, MD (Pathology Chief)</option>
+<option>Dr. Marie Curie, PhD (Biochemist)</option>
+<option>Dr. Gregory House, MD (Diagnostic Lead)</option>
+</select>
+</div>
+<!-- Print / Deliver Action Button -->
+<button class="w-full flex items-center justify-center gap-space-sm py-space-md px-space-lg rounded-xl bg-primary text-on-primary font-headline-md text-body-md hover:opacity-95 transition-all shadow-sm" id="deliver-btn" onclick="handleDeliver()">
+<span class="material-symbols-outlined" id="deliver-icon">lock</span>
+<span id="deliver-text">Unlock &amp; Deliver Report ($45 Due)</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+    function switchTab(tabId) {
+      ['collection', 'pathology', 'radiology'].forEach(t => {
+        document.getElementById('view-' + t).classList.add('hidden');
+        document.getElementById('view-' + t).classList.remove('flex');
+        document.getElementById('tab-' + t).className = "flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-body-sm font-label-md text-on-surface-variant hover:text-on-surface transition-all";
+      });
+      document.getElementById('view-' + tabId).classList.remove('hidden');
+      document.getElementById('view-' + tabId).classList.add('flex');
+      document.getElementById('tab-' + tabId).className = "flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-body-sm font-label-md bg-surface-container-lowest text-primary shadow-sm transition-all";
+    }
+
+    function calculateResults() {
+      const chol = parseFloat(document.getElementById('chol-val').value) || 0;
+      // Simple formula simulation: LDL = TC - 50 (mock formula for demo)
+      const ldl = Math.max(0, chol - 55);
+      document.getElementById('ldl-val').value = ldl;
+      document.getElementById('preview-ldl').innerText = ldl + ' mg/dL';
+    }
+
+    function toggleBrandingMode(checkbox) {
+      const header = document.getElementById('preview-header');
+      const footer = document.getElementById('preview-footer');
+      const badge = document.getElementById('preview-mode-badge');
+      const sheet = document.getElementById('preview-sheet');
+
+      if (checkbox.checked) {
+        header.style.opacity = '0.1';
+        footer.style.opacity = '0.1';
+        badge.innerText = 'Pre-Printed Pad Mode';
+        badge.className = 'px-space-sm py-space-xs rounded bg-secondary-container text-on-secondary-container text-label-sm';
+        sheet.style.borderStyle = 'dashed';
+      } else {
+        header.style.opacity = '1';
+        footer.style.opacity = '1';
+        badge.innerText = 'Full Branded PDF';
+        badge.className = 'px-space-sm py-space-xs rounded bg-primary-fixed text-on-primary-fixed text-label-sm';
+        sheet.style.borderStyle = 'solid';
+      }
+    }
+
+    function handleDeliver() {
+      const dueDisplay = document.getElementById('due-amount-display');
+      const btnText = document.getElementById('deliver-text');
+      const btnIcon = document.getElementById('deliver-icon');
+      const btn = document.getElementById('deliver-btn');
+
+      // Clear dues simulation
+      dueDisplay.innerText = '$0.00';
+      dueDisplay.className = 'font-headline-md text-tertiary';
+      btnText.innerText = 'Print & Deliver Verified Report';
+      btnIcon.innerText = 'print';
+      btn.className = 'w-full flex items-center justify-center gap-space-sm py-space-md px-space-lg rounded-xl bg-tertiary-container text-on-tertiary-container font-headline-md text-body-md hover:opacity-95 transition-all shadow-sm';
+      
+      alert('Payment cleared! Report unlocked and sent to delivery queue.');
+    }
+  </script>
+</div></main></div></body></html>

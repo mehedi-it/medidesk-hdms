@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#dae2fd",
+          "primary": "#006194",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f7f9fb",
+          "surface-container": "#eceef0",
+          "on-primary-fixed": "#001d31",
+          "on-surface": "#191c1e",
+          "primary-container": "#007bb9",
+          "secondary-container": "#dae2fd",
+          "outline": "#707881",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-low": "#f2f4f6",
+          "on-background": "#191c1e",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed": "#cce5ff",
+          "on-secondary-fixed": "#131b2e",
+          "secondary": "#565e74",
+          "on-secondary": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-error": "#ffffff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-container": "#f5fff6",
+          "error-container": "#ffdad6",
+          "tertiary-container": "#00855b",
+          "on-primary": "#ffffff",
+          "outline-variant": "#bfc7d2",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eff1f3",
+          "on-tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-high": "#e6e8ea",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#006947",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "on-secondary-container": "#5c647a",
+          "tertiary-fixed": "#6ffbbe",
+          "surface": "#f7f9fb",
+          "on-surface-variant": "#3f4850",
+          "surface-tint": "#006398",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed-dim": "#bec6e0",
+          "inverse-primary": "#93ccff",
+          "on-primary-container": "#fdfcff",
+          "on-tertiary-fixed": "#002113",
+          "on-error-container": "#93000a",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-md": "1.0rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg"><div class="px-gutter mb-space-lg flex items-center gap-space-sm"><img alt="Mehedi IT Healthcare Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgkVbsUaXn3kC65BW4q5eBOgdVhtN0paAfUAzyp7fGR3QsSM4BvjXSS34FchwdNReTxLL_XwK7QHO81eaF5SaQiMp-_5CZoD6xRvYuZl_rMgJuc7H27gRjuzrHR7OnYV2ty4tV1EdCCpcb37y1Dsl7u5y53L5nJEt53G03Vx3aeQAeolmyosxNLGI4g2A7iyHXB-ysXXx9RqjNmDaCZMjgNMhKmYmU7EhRfgXWL54"/><span class="text-headline-md font-headline-md text-primary">Mehedi IT</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="patient-management" href="#"><span class="material-symbols-outlined mr-space-md">group</span>Patients</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="diagnostic-orders" href="#"><span class="material-symbols-outlined mr-space-md">biotech</span>Diagnostics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="appointments" href="#"><span class="material-symbols-outlined mr-space-md">calendar_month</span>Appointments</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><span class="material-symbols-outlined mr-space-md">payments</span>Billing</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-gutter"><div class="flex items-center gap-space-md"><span class="text-headline-md font-headline-md text-on-surface">Hospital Management</span></div><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">notifications</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Status Stepper -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm mb-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md w-full justify-around">
+<!-- Step 1: Sample Collected -->
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant font-medium">Step 1</p>
+<p class="text-body-md font-semibold text-on-surface">Sample Collected</p>
+</div>
+</div>
+<div class="h-[2px] w-16 bg-surface-container-high"></div>
+<!-- Step 2: Result Entry (Active) -->
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+</div>
+<div>
+<p class="text-label-md text-primary font-bold">Step 2</p>
+<p class="text-body-md font-semibold text-primary">Result Entry</p>
+</div>
+</div>
+<div class="h-[2px] w-16 bg-surface-container-high"></div>
+<!-- Step 3: Verified -->
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant font-medium">Step 3</p>
+<p class="text-body-md text-on-surface-variant">Verified</p>
+</div>
+</div>
+<div class="h-[2px] w-16 bg-surface-container-high"></div>
+<!-- Step 4: Delivered -->
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant font-medium">Step 4</p>
+<p class="text-body-md text-on-surface-variant">Delivered</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Layout (Grid Split) -->
+<div class="grid grid-cols-12 gap-space-lg items-start">
+<!-- Left/Center Workspace (8 Cols) -->
+<div class="col-span-8 flex flex-col gap-space-lg">
+<!-- Patient Meta Header Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-headline-md">
+            AM
+          </div>
+<div>
+<div class="flex items-center gap-space-sm">
+<h2 class="text-headline-md text-on-surface font-headline-md">Arthur Morgan</h2>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-label-sm">PID: #849201</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">34 yrs • Male • Ref. Dr. Dr. Robert House</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-md text-on-surface-variant">Due Balance</p>
+<p class="text-headline-md text-error font-bold">$150.00</p>
+</div>
+</div>
+<!-- Center Spacious Card with Tabs -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<!-- Tab Switcher -->
+<div class="flex border-b border-surface-container-high mb-space-lg gap-space-lg">
+<button class="pb-space-sm text-body-lg font-semibold text-primary border-b-2 border-primary flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px]">science</span>
+            Pathology Result Entry
+          </button>
+<button class="pb-space-sm text-body-lg font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px]">description</span>
+            USG / X-Ray Rich Text Macros
+          </button>
+</div>
+<!-- Pathology Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-label-md text-on-surface-variant bg-surface-container-low">
+<th class="p-space-md rounded-l-lg">Test Parameter</th>
+<th class="p-space-md">Result Input Box</th>
+<th class="p-space-md">Unit</th>
+<th class="p-space-md">Normal Range</th>
+<th class="p-space-md rounded-r-lg text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-space-md font-medium text-on-surface">Hemoglobin (Hb)</td>
+<td class="p-space-md">
+<input class="w-28 bg-surface border border-outline-variant rounded px-space-sm py-1 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="13.5"/>
+</td>
+<td class="p-space-md text-on-surface-variant">g/dL</td>
+<td class="p-space-md text-on-surface-variant">13.0 - 17.0</td>
+<td class="p-space-md text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-tertiary-container text-on-tertiary-container" title="Normal">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-space-md font-medium text-on-surface">Total WBC Count</td>
+<td class="p-space-md">
+<input class="w-28 bg-surface border border-outline-variant rounded px-space-sm py-1 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="11,200"/>
+</td>
+<td class="p-space-md text-on-surface-variant">cells/mcL</td>
+<td class="p-space-md text-on-surface-variant">4,000 - 11,000</td>
+<td class="p-space-md text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-error-container text-on-error-container" title="High">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-space-md font-medium text-on-surface">Platelets</td>
+<td class="p-space-md">
+<input class="w-28 bg-surface border border-outline-variant rounded px-space-sm py-1 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="140,000"/>
+</td>
+<td class="p-space-md text-on-surface-variant">thou/mcL</td>
+<td class="p-space-md text-on-surface-variant">150,000 - 450,000</td>
+<td class="p-space-md text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-error-container text-on-error-container" title="Low">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-space-md font-medium text-on-surface">Random Blood Sugar</td>
+<td class="p-space-md">
+<input class="w-28 bg-surface border border-outline-variant rounded px-space-sm py-1 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="98"/>
+</td>
+<td class="p-space-md text-on-surface-variant">mg/dL</td>
+<td class="p-space-md text-on-surface-variant">70 - 140</td>
+<td class="p-space-md text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-tertiary-container text-on-tertiary-container" title="Normal">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Bottom Action Bar inside Card -->
+<div class="mt-space-lg pt-space-md flex items-center justify-between border-t border-surface-container-high">
+<!-- Toggle Switch for Letterhead Margin Mode -->
+<div class="flex items-center gap-space-sm cursor-pointer" onclick="toggleMarginMode(this)">
+<div class="w-11 h-6 bg-primary rounded-full relative transition-colors" id="toggle-bg">
+<div class="w-5 h-5 bg-on-primary rounded-full absolute top-0.5 left-[22px] transition-transform shadow-sm" id="toggle-thumb"></div>
+</div>
+<div class="flex items-center gap-space-xs text-body-md text-on-surface font-medium select-none">
+<span class="material-symbols-outlined text-[20px] text-primary">margin</span>
+<span>Pre-Printed Letterhead Pad Margin Mode</span>
+</div>
+</div>
+<!-- Print Report Button with Red Lock Icon -->
+<button class="bg-primary hover:bg-primary-container text-on-primary px-space-lg py-space-sm rounded-lg flex items-center gap-space-sm font-semibold shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px] text-error-container" style="font-variation-settings: 'FILL' 1;">lock</span>
+            Print Report
+          </button>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Live Document Preview (4 Cols) -->
+<div class="col-span-4 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">visibility</span>
+          Live Document Preview
+        </h3>
+<span class="text-label-md text-secondary animate-pulse">Auto-updating</span>
+</div>
+<!-- Preview Document Canvas -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md border border-surface-container-high flex flex-col gap-space-md relative overflow-hidden">
+<!-- Header Mock -->
+<div class="border-b border-surface-container-high pb-space-sm flex justify-between items-start">
+<div>
+<p class="font-headline-md text-primary">MEHEDI IT DIAGNOSTICS</p>
+<p class="text-body-sm text-on-surface-variant">Advanced Healthcare &amp; Pathology Laboratory</p>
+</div>
+<div class="text-right text-label-sm text-on-surface-variant">
+<p>Date: Oct 24, 2023</p>
+<p>Lab ID: #LB-99281</p>
+</div>
+</div>
+<!-- Patient Info Block -->
+<div class="bg-surface-container-low p-space-sm rounded-lg text-body-sm space-y-1">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Patient Name:</span>
+<span class="font-semibold text-on-surface">Arthur Morgan</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Age / Gender:</span>
+<span class="text-on-surface">34 Years / Male</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Ref. Doctor:</span>
+<span class="text-on-surface">Dr. Robert House</span>
+</div>
+</div>
+<!-- Mini Report Table Preview -->
+<div class="space-y-space-xs">
+<p class="text-label-md font-bold text-on-surface uppercase tracking-wider">Hematology Results</p>
+<div class="text-body-sm space-y-1">
+<div class="flex justify-between py-1 border-b border-surface-container-low">
+<span class="text-on-surface">Hemoglobin (Hb)</span>
+<span class="font-medium text-on-surface">13.5 g/dL</span>
+</div>
+<div class="flex justify-between py-1 border-b border-surface-container-low text-error">
+<span class="text-on-surface">Total WBC Count</span>
+<span class="font-medium">11,200 (High)</span>
+</div>
+<div class="flex justify-between py-1 border-b border-surface-container-low text-error">
+<span class="text-on-surface">Platelets</span>
+<span class="font-medium">140,000 (Low)</span>
+</div>
+<div class="flex justify-between py-1">
+<span class="text-on-surface">Random Blood Sugar</span>
+<span class="font-medium text-on-surface">98 mg/dL</span>
+</div>
+</div>
+</div>
+<!-- Watermark / Footer note -->
+<div class="pt-space-md border-t border-surface-container-high flex justify-between items-center text-label-sm text-on-surface-variant">
+<span>Verified by: Dr. S. Vance</span>
+<span class="text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Due Balance Unpaid
+          </span>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function toggleMarginMode(el) {
+      const bg = document.getElementById('toggle-bg');
+      const thumb = document.getElementById('toggle-thumb');
+      if(bg.classList.contains('bg-primary')) {
+        bg.classList.remove('bg-primary');
+        bg.classList.add('bg-outline');
+        thumb.style.transform = 'translateX(-18px)';
+      } else {
+        bg.classList.remove('bg-outline');
+        bg.classList.add('bg-primary');
+        thumb.style.transform = 'translateX(0px)';
+      }
+    }
+  </script>
+</div></main></div></body></html>

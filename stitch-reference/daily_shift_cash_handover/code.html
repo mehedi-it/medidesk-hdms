@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#dae2fd",
+          "primary": "#006194",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f7f9fb",
+          "surface-container": "#eceef0",
+          "on-primary-fixed": "#001d31",
+          "on-surface": "#191c1e",
+          "primary-container": "#007bb9",
+          "secondary-container": "#dae2fd",
+          "outline": "#707881",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-low": "#f2f4f6",
+          "on-background": "#191c1e",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed": "#cce5ff",
+          "on-secondary-fixed": "#131b2e",
+          "secondary": "#565e74",
+          "on-secondary": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-error": "#ffffff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-container": "#f5fff6",
+          "error-container": "#ffdad6",
+          "tertiary-container": "#00855b",
+          "on-primary": "#ffffff",
+          "outline-variant": "#bfc7d2",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eff1f3",
+          "on-tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-high": "#e6e8ea",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#006947",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "on-secondary-container": "#5c647a",
+          "tertiary-fixed": "#6ffbbe",
+          "surface": "#f7f9fb",
+          "on-surface-variant": "#3f4850",
+          "surface-tint": "#006398",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed-dim": "#bec6e0",
+          "inverse-primary": "#93ccff",
+          "on-primary-container": "#fdfcff",
+          "on-tertiary-fixed": "#002113",
+          "on-error-container": "#93000a",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-md": "1.0rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg"><div class="px-gutter mb-space-lg flex items-center gap-space-sm"><img alt="Mehedi IT Healthcare Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgkVbsUaXn3kC65BW4q5eBOgdVhtN0paAfUAzyp7fGR3QsSM4BvjXSS34FchwdNReTxLL_XwK7QHO81eaF5SaQiMp-_5CZoD6xRvYuZl_rMgJuc7H27gRjuzrHR7OnYV2ty4tV1EdCCpcb37y1Dsl7u5y53L5nJEt53G03Vx3aeQAeolmyosxNLGI4g2A7iyHXB-ysXXx9RqjNmDaCZMjgNMhKmYmU7EhRfgXWL54"/><span class="text-headline-md font-headline-md text-primary">Mehedi IT</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="patient-management" href="#"><span class="material-symbols-outlined mr-space-md">group</span>Patients</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="diagnostic-orders" href="#"><span class="material-symbols-outlined mr-space-md">biotech</span>Diagnostics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="appointments" href="#"><span class="material-symbols-outlined mr-space-md">calendar_month</span>Appointments</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><span class="material-symbols-outlined mr-space-md">payments</span>Billing</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-gutter"><div class="flex items-center gap-space-md"><span class="text-headline-md font-headline-md text-on-surface">Hospital Management</span></div><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">notifications</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Financial Overview / Shift Cash Handover Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-space-md mb-space-xl">
+<!-- New Bill Collection -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-primary-fixed/30 rounded-full blur-xl group-hover:bg-primary-fixed/50 transition-all"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">New Bills</span>
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface mb-space-xs">$24,850.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-tertiary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+12.4% from last shift</span>
+</div>
+</div>
+</div>
+<!-- Old Due Collection -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-tertiary-fixed/30 rounded-full blur-xl group-hover:bg-tertiary-fixed/50 transition-all"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Old Dues</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface mb-space-xs">$4,320.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>8 accounts cleared</span>
+</div>
+</div>
+</div>
+<!-- Pharmacy Cash -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-secondary-fixed/30 rounded-full blur-xl group-hover:bg-secondary-fixed/50 transition-all"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Pharmacy Cash</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">medication</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface mb-space-xs">$9,150.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">receipt_long</span>
+<span>142 prescriptions</span>
+</div>
+</div>
+</div>
+<!-- Doctor / PC Payouts -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-error-container/30 rounded-full blur-xl group-hover:bg-error-container/50 transition-all"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Doc Payouts</span>
+<div class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">remove_circle</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-error mb-space-xs">-$6,400.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">badge</span>
+<span>6 consultants paid</span>
+</div>
+</div>
+</div>
+<!-- Petty Expenses -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-error-container/30 rounded-full blur-xl group-hover:bg-error-container/50 transition-all"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Petty Expenses</span>
+<div class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_mall</span>
+</div>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-error mb-space-xs">-$420.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">receipt</span>
+<span>5 vouchers logged</span>
+</div>
+</div>
+</div>
+<!-- Final Net Cash in Hand -->
+<div class="bg-primary text-on-primary p-space-lg rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-primary-fixed uppercase tracking-wider">Net Cash Handover</span>
+<div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+</div>
+<div>
+<div class="text-headline-xl font-headline-xl text-on-primary mb-space-xs">$31,500.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Ready for handoff</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bar & Controls -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Transaction Audit Ledger</h2>
+<p class="text-body-md text-on-surface-variant">Real-time shift log for cashiers, receipts, and handovers.</p>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</span>
+<input class="bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-md rounded-lg pl-10 pr-space-md py-2 focus:outline-none focus:ring-2 focus:ring-primary w-64 shadow-sm" placeholder="Search transactions..." type="text"/>
+</div>
+<button class="bg-surface-container-lowest text-on-surface hover:bg-surface-container-high px-space-md py-2 rounded-lg text-body-md font-medium flex items-center gap-space-xs shadow-sm transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+        Filter
+      </button>
+<button class="bg-primary text-on-primary px-space-md py-2 rounded-lg text-body-md font-medium flex items-center gap-space-xs shadow-sm hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+        Export Ledger
+      </button>
+</div>
+</div>
+<!-- Clean Transaction Audit Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-space-xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-label-md font-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-gutter">Tx ID</th>
+<th class="py-space-md px-space-gutter">Timestamp</th>
+<th class="py-space-md px-space-gutter">Category</th>
+<th class="py-space-md px-space-gutter">Particulars / Description</th>
+<th class="py-space-md px-space-gutter">Collected By</th>
+<th class="py-space-md px-space-gutter">Type</th>
+<th class="py-space-md px-space-gutter text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-space-md px-space-gutter text-body-sm font-mono text-primary font-medium">#TXN-98421</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">10:42 AM</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">New Bill</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">IPD Advance Payment - Patient #4092 (Cardiothoracic)</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">Sarah Jenkins</td>
+<td class="py-space-md px-space-gutter">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed">
+                Credit (+)
+              </span>
+</td>
+<td class="py-space-md px-space-gutter text-body-md font-semibold text-on-surface text-right">+$1,500.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-space-md px-space-gutter text-body-sm font-mono text-primary font-medium">#TXN-98420</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">10:28 AM</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Pharmacy</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Emergency Meds Counter Sale - Bill #1209</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">Alex Morgan</td>
+<td class="py-space-md px-space-gutter">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed">
+                Credit (+)
+              </span>
+</td>
+<td class="py-space-md px-space-gutter text-body-md font-semibold text-on-surface text-right">+$340.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-space-md px-space-gutter text-body-sm font-mono text-primary font-medium">#TXN-98419</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">09:55 AM</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Doctor Payout</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Consultation Share - Dr. Robert Chen (Surgical)</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">Sarah Jenkins</td>
+<td class="py-space-md px-space-gutter">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container">
+                Debit (-)
+              </span>
+</td>
+<td class="py-space-md px-space-gutter text-body-md font-semibold text-error text-right">-$1,200.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-space-md px-space-gutter text-body-sm font-mono text-primary font-medium">#TXN-98418</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">09:15 AM</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Old Due</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Cleared Balance - Patient #3812 (Pathology Due)</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">Alex Morgan</td>
+<td class="py-space-md px-space-gutter">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed">
+                Credit (+)
+              </span>
+</td>
+<td class="py-space-md px-space-gutter text-body-md font-semibold text-on-surface text-right">+$450.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-space-md px-space-gutter text-body-sm font-mono text-primary font-medium">#TXN-98417</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">08:50 AM</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Petty Expense</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Cafeteria Refreshments for Board Meeting (Voucher #41)</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">Sarah Jenkins</td>
+<td class="py-space-md px-space-gutter">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container">
+                Debit (-)
+              </span>
+</td>
+<td class="py-space-md px-space-gutter text-body-md font-semibold text-error text-right">-$85.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-space-md px-space-gutter text-body-sm font-mono text-primary font-medium">#TXN-98416</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">08:30 AM</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">New Bill</td>
+<td class="py-space-md px-space-gutter text-body-md text-on-surface">Diagnostic Package - MRI Scan #9021</td>
+<td class="py-space-md px-space-gutter text-body-sm text-on-surface-variant">Alex Morgan</td>
+<td class="py-space-md px-space-gutter">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed">
+                Credit (+)
+              </span>
+</td>
+<td class="py-space-md px-space-gutter text-body-md font-semibold text-on-surface text-right">+$650.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-space-gutter py-space-md bg-surface-container-low flex items-center justify-between text-body-sm text-on-surface-variant">
+<div>Showing <strong>1-6</strong> of <strong>128</strong> shift transactions</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container-high transition-all">Previous</button>
+<button class="px-space-md py-1 rounded bg-primary text-on-primary font-medium">1</button>
+<button class="px-space-md py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container-high transition-all">2</button>
+<button class="px-space-md py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container-high transition-all">3</button>
+<button class="px-space-md py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container-high transition-all">Next</button>
+</div>
+</div>
+</div>
+<!-- Footer Credit -->
+<footer class="w-full py-space-lg text-center border-t border-surface-container-high mt-auto">
+<p class="text-body-sm text-on-surface-variant font-medium tracking-wide">
+      Hospital &amp; Diagnostic Management Software — Designed &amp; Developed by Mehedi IT Solution
+    </p>
+</footer>
+</div></main></div></body></html>

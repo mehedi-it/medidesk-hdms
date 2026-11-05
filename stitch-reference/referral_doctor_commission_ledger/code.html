@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#dae2fd",
+          "primary": "#006194",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f7f9fb",
+          "surface-container": "#eceef0",
+          "on-primary-fixed": "#001d31",
+          "on-surface": "#191c1e",
+          "primary-container": "#007bb9",
+          "secondary-container": "#dae2fd",
+          "outline": "#707881",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface-container-low": "#f2f4f6",
+          "on-background": "#191c1e",
+          "surface-container-highest": "#e0e3e5",
+          "primary-fixed": "#cce5ff",
+          "on-secondary-fixed": "#131b2e",
+          "secondary": "#565e74",
+          "on-secondary": "#ffffff",
+          "surface-dim": "#d8dadc",
+          "on-error": "#ffffff",
+          "surface-bright": "#f7f9fb",
+          "on-tertiary-container": "#f5fff6",
+          "error-container": "#ffdad6",
+          "tertiary-container": "#00855b",
+          "on-primary": "#ffffff",
+          "outline-variant": "#bfc7d2",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eff1f3",
+          "on-tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-high": "#e6e8ea",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#006947",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "on-secondary-container": "#5c647a",
+          "tertiary-fixed": "#6ffbbe",
+          "surface": "#f7f9fb",
+          "on-surface-variant": "#3f4850",
+          "surface-tint": "#006398",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed-dim": "#bec6e0",
+          "inverse-primary": "#93ccff",
+          "on-primary-container": "#fdfcff",
+          "on-tertiary-fixed": "#002113",
+          "on-error-container": "#93000a",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-md": "1.0rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg"><div class="px-gutter mb-space-lg flex items-center gap-space-sm"><img alt="Mehedi IT Healthcare Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgkVbsUaXn3kC65BW4q5eBOgdVhtN0paAfUAzyp7fGR3QsSM4BvjXSS34FchwdNReTxLL_XwK7QHO81eaF5SaQiMp-_5CZoD6xRvYuZl_rMgJuc7H27gRjuzrHR7OnYV2ty4tV1EdCCpcb37y1Dsl7u5y53L5nJEt53G03Vx3aeQAeolmyosxNLGI4g2A7iyHXB-ysXXx9RqjNmDaCZMjgNMhKmYmU7EhRfgXWL54"><span class="text-headline-md font-headline-md text-primary">Mehedi IT</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-space-md">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="patient-management" href="#"><span class="material-symbols-outlined mr-space-md">group</span>Patients</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="diagnostic-orders" href="#"><span class="material-symbols-outlined mr-space-md">biotech</span>Diagnostics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="appointments" href="#"><span class="material-symbols-outlined mr-space-md">calendar_month</span>Appointments</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><span class="material-symbols-outlined mr-space-md">payments</span>Billing</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-gutter"><div class="flex items-center gap-space-md"><span class="text-headline-md font-headline-md text-on-surface">Hospital Management</span></div><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">notifications</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen px-space-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Stats Row / Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Gross Referral Business</span>
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<div>
+<div class="text-headline-xl font-headline-xl text-on-surface mb-space-xs">$142,850.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-tertiary">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span>+12.4% from last month</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Discount Deducted</span>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">percent</span>
+</div>
+</div>
+<div>
+<div class="text-headline-xl font-headline-xl text-on-surface mb-space-xs">$14,250.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Avg. 10% patient rebate</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Net Payable Commission</span>
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+</div>
+<div>
+<div class="text-headline-xl font-headline-xl text-tertiary mb-space-xs">$28,540.00</div>
+<div class="flex items-center gap-space-xs text-body-sm text-tertiary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Ready for disbursement</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacious Filter Bar -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-xl flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md flex-1">
+<!-- Date Range Picker -->
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Date Range</label>
+<div class="flex items-center bg-surface-container-low px-space-md py-space-sm rounded-lg gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">calendar_today</span>
+<input class="bg-transparent text-body-md text-on-surface outline-none w-56" type="text" value="Oct 01, 2023 - Oct 31, 2023">
+</div>
+</div>
+<!-- Referrer / PC Search -->
+<div class="flex flex-col gap-space-xs flex-1 min-w-[240px]">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Referrer / PC Name</label>
+<div class="flex items-center bg-surface-container-low px-space-md py-space-sm rounded-lg gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent text-body-md text-on-surface outline-none w-full" placeholder="Search doctor, clinic or agent..." type="text">
+</div>
+</div>
+<!-- Marketing Officer Filter -->
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Marketing Officer</label>
+<div class="flex items-center bg-surface-container-low px-space-md py-space-sm rounded-lg gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">badge</span>
+<select class="bg-transparent text-body-md text-on-surface outline-none pr-space-md cursor-pointer">
+<option>All Officers</option>
+<option>Alex Morgan</option>
+<option>Sarah Jenkins</option>
+<option>David Miller</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Filter Actions -->
+<div class="flex items-end gap-space-sm pt-5">
+<button class="bg-primary text-on-primary px-space-lg py-space-sm rounded-lg text-body-md font-semibold flex items-center gap-space-xs hover:bg-primary-container transition-all shadow-sm cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Apply Filter</span>
+</button>
+<button class="bg-surface-container-low text-on-surface px-space-md py-space-sm rounded-lg text-body-md font-medium hover:bg-surface-container-high transition-all cursor-pointer">
+        Reset
+      </button>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-space-xl">
+<div class="p-space-lg flex items-center justify-between">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Commission Ledger</h2>
+<p class="text-body-sm text-on-surface-variant">Showing active referring doctors, partner clinics, and agents for the selected period.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="bg-surface-container-low text-on-surface px-space-md py-space-sm rounded-lg text-body-md font-medium flex items-center gap-space-xs hover:bg-surface-container-high transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export CSV</span>
+</button>
+<button class="bg-surface-container-low text-on-surface px-space-md py-space-sm rounded-lg text-body-md font-medium flex items-center gap-space-xs hover:bg-surface-container-high transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Print Report</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-label-md font-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-lg">Doctor / PC Name</th>
+<th class="py-space-md px-space-lg">Total Bills</th>
+<th class="py-space-md px-space-lg">Commission Earned</th>
+<th class="py-space-md px-space-lg">Paid Amount</th>
+<th class="py-space-md px-space-lg">Due Balance</th>
+<th class="py-space-md px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-semibold flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_hospital</span>
+</div>
+<div>
+<div class="text-body-lg font-semibold text-on-surface">Dr. Robert Chen, MD</div>
+<div class="text-body-sm text-on-surface-variant">Cardiology Clinic (PC #402) • Officer: Alex M.</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-on-surface">42 Bills</div>
+<div class="text-body-sm text-on-surface-variant">Gross: $18,400</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-primary">$3,680.00</div>
+<div class="text-body-sm text-on-surface-variant">20% agreed rate</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-medium text-tertiary">$2,500.00</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-error">$1,180.00</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="bg-primary text-on-primary px-space-md py-space-sm rounded-lg text-body-sm font-semibold hover:bg-primary-container transition-all inline-flex items-center gap-space-xs cursor-pointer shadow-sm" onclick="openPayModal('Dr. Robert Chen', '1180.00')">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+<span>Pay / Print Slip</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-semibold flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">stethoscope</span>
+</div>
+<div>
+<div class="text-body-lg font-semibold text-on-surface">Dr. Emily Watson</div>
+<div class="text-body-sm text-on-surface-variant">Metro Pediatrics (PC #112) • Officer: Sarah J.</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-on-surface">28 Bills</div>
+<div class="text-body-sm text-on-surface-variant">Gross: $12,100</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-primary">$2,420.00</div>
+<div class="text-body-sm text-on-surface-variant">20% agreed rate</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-medium text-tertiary">$2,420.00</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-on-surface-variant">$0.00</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="bg-surface-container-high text-on-surface px-space-md py-space-sm rounded-lg text-body-sm font-semibold hover:bg-surface-container-highest transition-all inline-flex items-center gap-space-xs cursor-pointer" onclick="openPayModal('Dr. Emily Watson', '0.00')">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Print Slip</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-semibold flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div>
+<div class="text-body-lg font-semibold text-on-surface">Apex Diagnostics Center</div>
+<div class="text-body-sm text-on-surface-variant">Partner Agent (PC #890) • Officer: David M.</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-on-surface">95 Bills</div>
+<div class="text-body-sm text-on-surface-variant">Gross: $45,200</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-primary">$9,040.00</div>
+<div class="text-body-sm text-on-surface-variant">20% agreed rate</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-medium text-tertiary">$5,000.00</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-error">$4,040.00</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="bg-primary text-on-primary px-space-md py-space-sm rounded-lg text-body-sm font-semibold hover:bg-primary-container transition-all inline-flex items-center gap-space-xs cursor-pointer shadow-sm" onclick="openPayModal('Apex Diagnostics Center', '4040.00')">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+<span>Pay / Print Slip</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-semibold flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<div>
+<div class="text-body-lg font-semibold text-on-surface">Dr. Marcus Vance</div>
+<div class="text-body-sm text-on-surface-variant">Ortho Care Unit (PC #305) • Officer: Alex M.</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-on-surface">19 Bills</div>
+<div class="text-body-sm text-on-surface-variant">Gross: $9,600</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-primary">$1,920.00</div>
+<div class="text-body-sm text-on-surface-variant">20% agreed rate</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-medium text-tertiary">$1,000.00</div>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="text-body-md font-semibold text-error">$920.00</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="bg-primary text-on-primary px-space-md py-space-sm rounded-lg text-body-sm font-semibold hover:bg-primary-container transition-all inline-flex items-center gap-space-xs cursor-pointer shadow-sm" onclick="openPayModal('Dr. Marcus Vance', '920.00')">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+<span>Pay / Print Slip</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="p-space-lg bg-surface-container-lowest flex items-center justify-between border-t border-surface-container">
+<div class="text-body-sm text-on-surface-variant">
+        Showing <span class="font-semibold text-on-surface">1 to 4</span> of <span class="font-semibold text-on-surface">42</span> referrers
+      </div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface disabled:opacity-50 cursor-pointer" disabled="">Previous</button>
+<button class="px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-semibold">1</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high cursor-pointer">2</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high cursor-pointer">3</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high cursor-pointer">Next</button>
+</div>
+</div>
+</div>
+<!-- Footer Branding -->
+<footer class="mt-space-xl pb-space-lg text-center border-t border-surface-container pt-space-lg">
+<p class="text-body-sm text-on-surface-variant font-medium">Hospital &amp; Diagnostic Management Software — Designed &amp; Developed by Mehedi IT Solution</p>
+</footer>
+<!-- Interactive Modal Overlay (Hidden by default) -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-space-gutter" id="paymentModal">
+<div class="bg-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full p-space-xl relative">
+<button class="absolute top-space-lg right-space-lg text-on-surface-variant hover:text-on-surface" onclick="closePayModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex items-center gap-space-md mb-space-lg">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface" id="modalTitle">Disburse Commission</h3>
+<p class="text-body-sm text-on-surface-variant">Process payment and generate settlement slip.</p>
+</div>
+</div>
+<div class="space-y-space-md mb-space-xl">
+<div class="bg-surface-container-low p-space-md rounded-lg flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Outstanding Due Balance</span>
+<span class="text-headline-md font-headline-md text-error" id="modalDue">$0.00</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Payment Amount ($)</label>
+<input class="bg-surface-container-low px-space-md py-space-sm rounded-lg text-body-lg font-semibold text-on-surface outline-none focus:ring-2 focus:ring-primary" id="modalInputAmount" placeholder="0.00" type="number">
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Payment Method</label>
+<select class="bg-surface-container-low px-space-md py-space-sm rounded-lg text-body-md text-on-surface outline-none">
+<option>Bank Transfer (Direct Deposit)</option>
+<option>Account Cheque</option>
+<option>Cash Disbursement</option>
+<option>Mobile Financial Service</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Remarks / Notes</label>
+<textarea class="bg-surface-container-low px-space-md py-space-sm rounded-lg text-body-md text-on-surface outline-none" placeholder="Optional notes regarding this payout..." rows="2"></textarea>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="px-space-lg py-space-sm rounded-lg bg-surface-container-low text-on-surface font-medium hover:bg-surface-container-high transition-all" onclick="closePayModal()">Cancel</button>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-semibold hover:bg-primary-container transition-all flex items-center gap-space-xs shadow-sm" onclick="processPayment()">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Confirm &amp; Print Slip</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+    function openPayModal(name, due) {
+      document.getElementById('modalTitle').innerText = 'Pay Commission: ' + name;
+      document.getElementById('modalDue').innerText = '$' + due;
+      document.getElementById('modalInputAmount').value = due;
+      document.getElementById('paymentModal').classList.remove('hidden');
+    }
+    function closePayModal() {
+      document.getElementById('paymentModal').classList.add('hidden');
+    }
+    function processPayment() {
+      alert('Payment processed successfully! Generating Commission Settlement Slip...');
+      closePayModal();
+    }
+  </script>
+</div></main></div>
+
+</body></html>
