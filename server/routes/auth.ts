@@ -7,53 +7,94 @@ export const authRoutes = new Hono<AppEnv>();
 authRoutes.post('/login', async (c) => {
   c.header('Cache-Control', 'no-store, no-cache, must-revalidate');
   const db = c.get('db');
-  const body = await c.req.json<{
-    username?: string;
-    role?: string;
-    shiftName?: 'Morning' | 'Evening';
-    openingCash?: number;
-  }>();
 
-  const role = body.role || 'Reception';
-  const shiftName = body.shiftName || 'Morning';
-  const openingCash = Number(body.openingCash ?? 5000);
+  try {
+    const body = await c.req.json<{
+      username?: string;
+      role?: string;
+      shiftName?: 'Morning' | 'Evening';
+      openingCash?: number;
+    }>();
 
-  let user = await db
-    .prepare('SELECT id, username, full_name, role FROM users WHERE username = ? AND is_active = 1 LIMIT 1')
-    .bind(body.username || '')
-    .first<{ id: number; username: string; full_name: string; role: string }>();
+    const role = body.role || 'Reception';
+    const shiftName = body.shiftName || 'Morning';
+    const openingCash = Number(body.openingCash ?? 5000);
 
-  if (!user && role) {
-    user = await db
-      .prepare('SELECT id, username, full_name, role FROM users WHERE role = ? AND is_active = 1 LIMIT 1')
-      .bind(role)
+    // Ensure demo users exist (idempotent — safe on every login attempt)
+    try {
+      await db.exec(`
+        INSERT OR IGNORE INTO users (id, username, password_hash, full_name, role, is_active) VALUES
+        (1, 'admin', 'demo-hash-admin123', 'Mehedi Hasan (Admin)', 'Admin', 1),
+        (2, 'reception1', 'demo-hash-rec123', 'Sadia Afrin (Front Desk)', 'Reception', 1),
+        (3, 'lab1', 'demo-hash-lab123', 'Md. Kamrul Islam (MLT)', 'Lab', 1),
+        (4, 'pharmacy1', 'demo-hash-phar123', 'Tanvir Ahmed (Pharmacist)', 'Pharmacy', 1);
+      `);
+    } catch {
+      // Ignore if exec is unavailable or table already populated
+    }
+
+    let user = await db
+      .prepare('SELECT id, username, full_name, role FROM users WHERE username = ? AND is_active = 1 LIMIT 1')
+      .bind(body.username || '')
       .first<{ id: number; username: string; full_name: string; role: string }>();
+
+    if (!user && role) {
+      user = await db
+        .prepare('SELECT id, username, full_name, role FROM users WHERE role = ? AND is_active = 1 LIMIT 1')
+        .bind(role)
+        .first<{ id: number; username: string; full_name: string; role: string }>();
+    }
+
+    if (!user) {
+      return c.json({ error: 'No active user found for the requested role. Please ensure the database has been seeded.' }, 404);
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    let shift: Record<string, unknown> | null = null;
+
+    try {
+      shift = await db
+        .prepare("SELECT * FROM shifts WHERE status = 'Open' AND user_id = ? ORDER BY id DESC LIMIT 1")
+        .bind(user.id)
+        .first<Record<string, unknown>>();
+
+      if (!shift || shift.shift_name !== shiftName) {
+        // Close any existing open shifts for this user to avoid duplicates
+        await db
+          .prepare("UPDATE shifts SET status = 'Handed_Over', ended_at = datetime('now') WHERE user_id = ? AND status = 'Open'")
+          .bind(user.id)
+          .run();
+
+        const res = await db
+          .prepare(
+            "INSERT INTO shifts (user_id, shift_name, shift_date, opening_cash, status) VALUES (?, ?, ?, ?, 'Open')"
+          )
+          .bind(user.id, shiftName, today, openingCash)
+          .run();
+        shift = await db
+          .prepare('SELECT * FROM shifts WHERE id = ?')
+          .bind(Number(res.meta.last_row_id))
+          .first<Record<string, unknown>>();
+      }
+    } catch (shiftErr) {
+      // If shift creation fails, still return user with a synthetic shift
+      console.error('Shift creation error:', shiftErr);
+      shift = {
+        id: 0,
+        user_id: user.id,
+        shift_name: shiftName,
+        shift_date: today,
+        opening_cash: openingCash,
+        status: 'Open',
+        started_at: new Date().toISOString(),
+      };
+    }
+
+    return c.json({ user, shift });
+  } catch (err) {
+    console.error('Login error:', err);
+    return c.json({ error: err instanceof Error ? err.message : 'Internal login error' }, 500);
   }
-
-  if (!user) {
-    return c.json({ error: 'No active user found' }, 404);
-  }
-
-  const today = new Date().toISOString().slice(0, 10);
-  let shift = await db
-    .prepare("SELECT * FROM shifts WHERE status = 'Open' AND user_id = ? ORDER BY id DESC LIMIT 1")
-    .bind(user.id)
-    .first<Record<string, unknown>>();
-
-  if (!shift || shift.shift_name !== shiftName) {
-    const res = await db
-      .prepare(
-        "INSERT INTO shifts (user_id, shift_name, shift_date, opening_cash, status) VALUES (?, ?, ?, ?, 'Open')"
-      )
-      .bind(user.id, shiftName, today, openingCash)
-      .run();
-    shift = await db
-      .prepare('SELECT * FROM shifts WHERE id = ?')
-      .bind(Number(res.meta.last_row_id))
-      .first<Record<string, unknown>>();
-  }
-
-  return c.json({ user, shift });
 });
 
 /**
