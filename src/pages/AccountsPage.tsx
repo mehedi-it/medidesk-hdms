@@ -131,7 +131,16 @@ export function AccountsPage() {
   };
 
   if (!data) {
-    return <div className="p-4 text-slate-500">Loading shift accounts...</div>;
+    return (
+      <div className="space-y-5">
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 text-sm text-[#475569]">
+          {typeof navigator !== 'undefined' && !navigator.onLine
+            ? 'Offline mode: shift summary from server is unavailable, but local IndexedDB backup & restore remain active.'
+            : 'Loading shift accounts...'}
+        </div>
+        <OfflineBackupCard />
+      </div>
+    );
   }
 
   return (
