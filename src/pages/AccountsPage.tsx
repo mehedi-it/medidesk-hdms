@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../lib/api';
 import { formatBDT } from '../lib/cache';
 import { PrintModal } from '../components/PrintModal';
+import { OfflineBackupCard } from '../components/OfflineBackupCard';
 import { CheckCircle2, Printer, Search } from 'lucide-react';
 
 interface AccountsSummary {
@@ -487,6 +488,7 @@ export function AccountsPage() {
           </div>
         </div>
       </PrintModal>
+      <OfflineBackupCard />
     </div>
   );
 }

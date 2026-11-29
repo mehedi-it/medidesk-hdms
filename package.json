@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.14.0",
+    "dexie": "^4.4.7",
     "hono": "^4.13.23",
     "lucide-react": "^0.475.0",
     "react": "^19.3.1",
@@ -39,6 +40,7 @@
     "tsx": "^4.19.3",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
     "wrangler": "^4.169.0"
   }
 }

@@ -10,6 +10,7 @@ import { labRoutes } from './routes/lab';
 import { commissionsRoutes } from './routes/commissions';
 import { pharmacyRoutes } from './routes/pharmacy';
 import { accountsRoutes } from './routes/accounts';
+import { syncRoutes } from './routes/sync';
 
 export type AppEnv = {
   Variables: {
@@ -46,6 +47,7 @@ export function createApp(getDb: (c: unknown) => DbAdapter) {
   app.route('/api/commissions', commissionsRoutes);
   app.route('/api/pharmacy', pharmacyRoutes);
   app.route('/api/accounts', accountsRoutes);
+  app.route('/api/sync', syncRoutes);
 
   return app;
 }

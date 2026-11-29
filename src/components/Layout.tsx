@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { RoutePath, ShiftSession, UserRole, UserSession } from '../types';
-import { RefreshCw, LogOut, Menu, X } from 'lucide-react';
+import { RefreshCw, LogOut, Menu, X, Download, WifiOff, CheckCircle2 } from 'lucide-react';
+import { usePwaInstall } from '../hooks/usePwaInstall';
+import { useSyncStatus } from '../hooks/useSyncStatus';
 
 interface LayoutProps {
   currentPath: RoutePath;
@@ -41,6 +43,8 @@ export function Layout({
   children,
 }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { canInstall, promptInstall } = usePwaInstall();
+  const { status: syncStatus, pendingCount, syncNow } = useSyncStatus();
 
   const visibleNavItems = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
 
@@ -198,6 +202,51 @@ export function Layout({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {canInstall && (
+              <button
+                type="button"
+                onClick={() => void promptInstall()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F5F3FF] border border-[#EDE9FE] text-[#7C3AED] hover:bg-[#EDE9FE] text-xs font-semibold transition-colors"
+                title="Install MediDesk HDMS as an offline app"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Install App</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => void syncNow()}
+              title="Click to sync pending offline changes now"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors ${
+                syncStatus === 'offline'
+                  ? 'bg-amber-50 border-amber-300 text-amber-800'
+                  : syncStatus === 'syncing'
+                  ? 'bg-[#F5F3FF] border-[#EDE9FE] text-[#7C3AED]'
+                  : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+              }`}
+            >
+              {syncStatus === 'offline' ? (
+                <>
+                  <WifiOff className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">Offline Mode ({pendingCount} Pending)</span>
+                  <span className="md:hidden">{pendingCount}</span>
+                </>
+              ) : syncStatus === 'syncing' ? (
+                <>
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  <span className="hidden md:inline">Syncing...</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">
+                    Online &amp; Synced{pendingCount > 0 ? ` (${pendingCount})` : ''}
+                  </span>
+                </>
+              )}
+            </button>
+
             <div className="hidden xl:flex items-center gap-1.5 text-xs text-[#475569] mr-2">
               <span>Shortcuts:</span>
               <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-200">F1</kbd>

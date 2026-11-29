@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Layout } from './components/Layout';
+import { hydrateDexieFromBootstrap, initializeLocalDatabase } from './db/localDb';
+import { rebuildSearchIndexes } from './db/searchIndex';
 import { apiFetch } from './lib/api';
 import {
   clearStoredSession,
@@ -50,6 +52,10 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState<RoutePath>(getInitialPath);
   const isSyncingRef = useRef(false);
 
+  useEffect(() => {
+    void initializeLocalDatabase().then(() => rebuildSearchIndexes());
+  }, []);
+
   // Strict 1-minute Cloudflare cache sync + version-aware cache purge
   const syncCatalogCache = useCallback(
     async (force = false): Promise<BootstrapCache | null> => {
@@ -77,6 +83,8 @@ export default function App() {
           const fresh = await apiFetch<BootstrapCache>(`/api/auth/bootstrap${vParam}`);
           setBootstrapCache(fresh);
           setCache(fresh);
+          await hydrateDexieFromBootstrap(fresh);
+          await rebuildSearchIndexes();
           return fresh;
         }
         return cache;
